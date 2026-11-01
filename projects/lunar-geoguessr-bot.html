@@ -1,216 +1,76 @@
-<html lang="en" class="scroll-smooth">
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neo — Lunar Geoguessr Bot</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Outfit', 'sans-serif'],
-                    },
-                    colors: {
-                        'card-bg': 'rgba(255, 255, 255, 0.03)',
-                        'card-border': 'rgba(255, 255, 255, 0.05)',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #050505;
-            color: #ffffff;
-        }
-
-        .bento-card {
-            background: rgba(28, 28, 30, 0.6);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-    </style>
-    <link rel="stylesheet" href="../css/project-lightbox.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lunar Geoguessr Bot by Neo</title>
+    <meta name="description" content="Automated tracking and statistics. Seamlessly parses webhook messages to track user stats.">
+    <meta name="theme-color" content="#14102c">
+    <link rel="icon" type="image/gif" href="../assets/gengar.gif">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Pixelify+Sans:wght@400..700&display=swap">
+    <link rel="stylesheet" href="../css/site.css">
+    <script type="module" src="../js/main.js"></script>
 </head>
 
-<body class="antialiased selection:bg-purple-500/30 selection:text-purple-200">
+<body data-page="project">
+    <div id="world"></div>
 
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 bg-[#050505]/80 backdrop-blur-xl border-b border-white/5">
-        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-            <a href="../index.html"
-                class="text-white text-lg font-bold tracking-tight hover:opacity-70 transition-opacity">
-                Neo.
-            </a>
-        </div>
-    </nav>
+    <main id="page" class="project" tabindex="-1">
+        <a class="back" href="../index.html#work">All work</a>
 
-    <main class="max-w-5xl mx-auto px-6 pt-32 pb-20">
-        <!-- Back Button -->
-        <a href="../index.html#work"
-            class="inline-flex items-center gap-2 text-sm font-medium text-neutral-500 hover:text-white transition-colors mb-12 group">
-            <i data-lucide="arrow-left" class="w-4 h-4 transition-transform group-hover:-translate-x-1"></i>
-            Back to projects
-        </a>
+        <header class="p-head">
+            <p class="p-stack">Node.js / Discord.js</p>
+            <h1>Lunar Geoguessr Bot</h1>
+            <p class="p-lede">Automated tracking and statistics. Seamlessly parses webhook messages to track user stats.</p>
+        </header>
 
-        <!-- Header -->
-        <div class="flex flex-col md:flex-row items-start gap-8 mb-16">
-            <div
-                class="w-24 h-24 rounded-[2rem] bg-[#1C1C1E] border border-white/10 flex items-center justify-center shrink-0 shadow-2xl">
-                <i data-lucide="bot" class="w-12 h-12 text-purple-400 fill-current"></i>
-            </div>
-            <div class="flex-1 pt-2">
-                <h1 class="text-5xl md:text-6xl font-bold text-white tracking-tight mb-4">Lunar Geoguessr Bot</h1>
-                <p class="text-xl text-neutral-400 font-medium max-w-2xl">Automated Tracking & Statistics</p>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
-            <!-- Main Content (Span 8) -->
-            <div class="md:col-span-8 space-y-8">
-                <!-- Abstract Visual -->
-                <div
-                    class="rounded-[2.5rem] overflow-hidden border border-white/10 bg-[#1C1C1E] shadow-2xl h-80 relative flex items-center justify-center">
-                    <div class="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-blue-500/10"></div>
-                    <div class="text-center p-8 relative z-10">
-                        <i data-lucide="bot" class="w-24 h-24 text-white/20 mx-auto mb-4"></i>
-                        <h3 class="text-2xl font-bold text-white">Automated Tracking</h3>
-                        <p class="text-neutral-400">Seamlessly parses webhook messages to track user stats.</p>
-                    </div>
+        <div class="p-body">
+            <div class="p-col">
+                <div class="p-prose">
+                    <h2>Overview</h2>
+                    <p>A sophisticated Discord bot that parses messages from a configured channel to track Geoguessr user statistics. It automatically saves data to a JSON file and provides slash commands for viewing leaderboards, individual user stats, and managing data backups.</p>
                 </div>
-
-                <!-- Description -->
-                <div class="prose prose-invert max-w-none">
-                    <h3 class="text-2xl font-bold text-white mb-4">Overview</h3>
-                    <p class="text-neutral-400 text-lg leading-relaxed">
-                        A sophisticated Discord bot that parses messages from a configured channel to track Geoguessr
-                        user statistics. It automatically saves data to a JSON file and provides slash commands for
-                        viewing leaderboards, individual user stats, and managing data backups.
-                    </p>
-                </div>
-
-                <!-- Commands Grid -->
                 <div>
-                    <h3 class="text-2xl font-bold text-white mb-6">Commands</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="p-6 rounded-3xl border border-white/5 bg-[#1C1C1E]">
-                            <code class="text-purple-400 font-bold">/top</code>
-                            <p class="text-sm text-neutral-400 mt-2">Show top 5 overall users with detailed breakdown.
-                            </p>
-                        </div>
-                        <div class="p-6 rounded-3xl border border-white/5 bg-[#1C1C1E]">
-                            <code class="text-purple-400 font-bold">/stats</code>
-                            <p class="text-sm text-neutral-400 mt-2">Query stats for a specific user by name or ID.</p>
-                        </div>
-                        <div class="p-6 rounded-3xl border border-white/5 bg-[#1C1C1E]">
-                            <code class="text-purple-400 font-bold">/feature</code>
-                            <p class="text-sm text-neutral-400 mt-2">Leaderboard for specific feature usage.</p>
-                        </div>
-                        <div class="p-6 rounded-3xl border border-white/5 bg-[#1C1C1E]">
-                            <code class="text-purple-400 font-bold">/info</code>
-                            <p class="text-sm text-neutral-400 mt-2">View bot statistics and system health.</p>
-                        </div>
-                    </div>
+                    <h2>Commands</h2>
+                    <dl class="commands">
+                        <div><dt>/top</dt><dd>Show top 5 overall users with detailed breakdown.</dd></div>
+                        <div><dt>/stats</dt><dd>Query stats for a specific user by name or ID.</dd></div>
+                        <div><dt>/feature</dt><dd>Leaderboard for specific feature usage.</dd></div>
+                        <div><dt>/info</dt><dd>View bot statistics and system health.</dd></div>
+                    </dl>
                 </div>
             </div>
-
-            <!-- Sidebar (Span 4) -->
-            <div class="md:col-span-4 space-y-8">
-
-                <!-- Features -->
-                <div class="p-8 rounded-[2.5rem] bg-[#1C1C1E] border border-white/10">
-                    <h3 class="text-xl font-bold text-white mb-6">Key Features</h3>
-                    <ul class="space-y-4">
-                        <li class="flex items-start gap-4">
-                            <div
-                                class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center shrink-0 mt-1">
-                                <i data-lucide="message-square" class="w-4 h-4 text-purple-400"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-white font-semibold">Message Parsing</h4>
-                                <p class="text-sm text-neutral-400 mt-1">Automatic processing of webhook messages.</p>
-                            </div>
-                        </li>
-                        <li class="flex items-start gap-4">
-                            <div
-                                class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center shrink-0 mt-1">
-                                <i data-lucide="users" class="w-4 h-4 text-purple-400"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-white font-semibold">Multi-Account</h4>
-                                <p class="text-sm text-neutral-400 mt-1">Detects alt accounts and shared networks.</p>
-                            </div>
-                        </li>
-                        <li class="flex items-start gap-4">
-                            <div
-                                class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center shrink-0 mt-1">
-                                <i data-lucide="database" class="w-4 h-4 text-purple-400"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-white font-semibold">Auto-Backups</h4>
-                                <p class="text-sm text-neutral-400 mt-1">Backups every 30 mins with reset detection.</p>
-                            </div>
-                        </li>
-                        <li class="flex items-start gap-4">
-                            <div
-                                class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center shrink-0 mt-1">
-                                <i data-lucide="bell" class="w-4 h-4 text-purple-400"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-white font-semibold">Smart Alerts</h4>
-                                <p class="text-sm text-neutral-400 mt-1">Notifications for suspicious activity.</p>
-                            </div>
-                        </li>
+            <div class="p-col">
+                <div>
+                    <h2>Key features</h2>
+                    <dl class="p-features">
+                        <div><dt>Message Parsing</dt><dd>Automatic processing of webhook messages.</dd></div>
+                        <div><dt>Multi-Account</dt><dd>Detects alt accounts and shared networks.</dd></div>
+                        <div><dt>Auto-Backups</dt><dd>Backups every 30 mins with reset detection.</dd></div>
+                        <div><dt>Smart Alerts</dt><dd>Notifications for suspicious activity.</dd></div>
+                    </dl>
+                </div>
+                <div>
+                    <h2>Tech stack</h2>
+                    <ul class="p-tech">
+                        <li>Node.js</li>
+                        <li>Discord.js</li>
+                        <li>JSON</li>
                     </ul>
                 </div>
-
-                <!-- Tech Stack -->
-                <div class="p-8 rounded-[2.5rem] bg-[#1C1C1E] border border-white/10">
-                    <h3 class="text-xl font-bold text-white mb-6">Tech Stack</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span
-                            class="px-4 py-2 rounded-xl bg-white/5 border border-white/5 text-sm font-medium text-neutral-300">Node.js</span>
-                        <span
-                            class="px-4 py-2 rounded-xl bg-white/5 border border-white/5 text-sm font-medium text-neutral-300">Discord.js</span>
-                        <span
-                            class="px-4 py-2 rounded-xl bg-white/5 border border-white/5 text-sm font-medium text-neutral-300">JSON</span>
-                    </div>
-                </div>
-
             </div>
         </div>
 
+        <div data-next></div>
     </main>
 
-    <!-- Footer -->
-    <footer class="border-t border-white/5 bg-[#050505] py-12">
-        <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="text-neutral-500 text-sm">
-                © 2025-2026 Neo. All rights reserved.
-            </div>
-            <div class="flex gap-6 text-sm text-neutral-500">
-                <span class="flex items-center gap-1">
-                    <i data-lucide="code-2" class="w-4 h-4"></i> with
-                    <i data-lucide="heart" class="w-4 h-4 text-red-500/50 fill-current"></i>
-                    in Germany
-                </span>
-            </div>
-        </div>
+    <footer class="bedrock">
+        <span>© 2025-2026 Neo</span>
+        <span>Made in Germany</span>
     </footer>
-
-    <script>
-        lucide.createIcons();
-    </script>
-    <script src="../js/project-image-lightbox.js"></script>
 </body>
 
 </html>
-
-
