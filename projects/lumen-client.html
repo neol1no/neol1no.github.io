@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lumen Client by Neo</title>
+    <meta name="description" content="Minecraft 26.1 client by Neo, with a custom in-game menu, a HUD editor, cloud configs and its own launcher and dashboard.">
+    <meta name="theme-color" content="#070707">
+    <link rel="icon" type="image/gif" href="../assets/gengar.gif">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Doto:wght@400;700;900&family=Geist+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="../css/site.css">
+    <script type="module" blocking="render" src="../js/site.js"></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+        <header class="site-head">
+            <a class="logo" href="../index.html" aria-label="Neo, home">NEO</a>
+            <button type="button" class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="site-nav">MENU</button>
+            <nav class="nav" id="site-nav" aria-label="Main">
+                <a href="../index.html"><span>Home</span></a>
+                <a href="../work.html" aria-current="page"><span>Work</span></a>
+                <a href="../about.html"><span>About</span></a>
+                <a href="../index.html#contact"><span>Contact</span></a>
+            </nav>
+        </header>
+    </div>
+
+    <main id="main" class="wrap project">
+
+        <header class="p-head">
+            <p class="label crumb"><a class="lnk" href="../work.html">WORK</a> / <span data-crumb-n></span></p>
+            <h1 class="reveal">Lumen Client</h1>
+            <p class="p-lede">A Minecraft 26.1 client with a custom in-game menu, a drag-and-drop HUD editor and cloud configs, shipped through its own launcher and account dashboard.</p>
+            <p class="p-stack">Java / Fabric / Tauri / Next.js</p>
+        </header>
+
+        <img class="p-shot" src="../assets/images/lumen/menu.webp" alt="Lumen main menu" data-shot>
+
+        <div class="p-body">
+            <div class="p-col">
+                <div class="p-prose">
+                    <h2>Overview</h2>
+                    <p>Lumen is a full client for Minecraft 26.1, built as a Fabric mod. Modules are grouped into Combat, Movement, Player, Render, World, SMP and SkyBlock pages, and every module has its own settings page with sensible defaults.</p>
+                    <p>Around the client sits a Windows launcher made with Tauri 2 and React, which signs in with Microsoft and installs the game in one click, and a Next.js dashboard for licenses, cloud configs, friends and release changelogs.</p>
+                </div>
+            </div>
+            <div class="p-col">
+                <div>
+                    <h2>Key features</h2>
+                    <dl class="p-features">
+                        <div><dt>Menu</dt><dd>Searchable module pages with per-module settings, keybinds and saved configs.</dd></div>
+                        <div><dt>HUD editor</dt><dd>Drag widgets like watermark, keybinds, target HUD, potions and array list onto the screen.</dd></div>
+                        <div><dt>Launcher</dt><dd>Tauri 2 app with Microsoft device-code login, hash-verified downloads and an encrypted client payload.</dd></div>
+                        <div><dt>Dashboard</dt><dd>Next.js and Supabase: accounts, two-factor sign-in, licenses, cloud configs and changelogs.</dd></div>
+                    </dl>
+                </div>
+                <div>
+                    <h2>Tech stack</h2>
+                    <ul class="p-tech">
+                        <li>Java</li>
+                        <li>Fabric</li>
+                        <li>Tauri</li>
+                        <li>Rust</li>
+                        <li>React</li>
+                        <li>TypeScript</li>
+                        <li>Next.js</li>
+                        <li>Supabase</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery">
+            <figure>
+                <img src="../assets/images/lumen/modules.webp" alt="Movement modules page" loading="lazy" data-shot>
+                <figcaption>Movement modules page</figcaption>
+            </figure>
+            <figure>
+                <img src="../assets/images/lumen/settings.webp" alt="Triggerbot settings" loading="lazy" data-shot>
+                <figcaption>Triggerbot settings</figcaption>
+            </figure>
+            <figure>
+                <img src="../assets/images/lumen/hud.webp" alt="HUD editor" loading="lazy" data-shot>
+                <figcaption>HUD editor</figcaption>
+            </figure>
+            <figure>
+                <img src="../assets/images/lumen/launcher.webp" alt="Lumen launcher" loading="lazy" data-shot>
+                <figcaption>Lumen launcher</figcaption>
+            </figure>
+        </div>
+
+        <div data-next></div>
+    </main>
+
+    <div class="wrap">
+        <footer class="site-foot">
+            <span>© 2025–2026 NEO</span>
+            <span>MADE IN GERMANY</span>
+        </footer>
+    </div>
+</body>
+
+</html>

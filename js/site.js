@@ -148,7 +148,7 @@ $$('[data-stack]').forEach((el) => {
 const rowHtml = (p, i) => `
     <a class="row" href="${projectUrl(p.slug)}" data-i="${i}">
         <span class="n">${pad(i + 1)}</span>
-        <span class="nm">${esc(p.title)}</span>
+        <span class="nm"><span class="t">${esc(p.title)}</span></span>
         <span class="st">${esc(p.stack)}</span>
     </a>`;
 
@@ -158,11 +158,15 @@ $$('[data-work-list]').forEach((el) => {
 $$('[data-count]').forEach((el) => { el.textContent = pad(projects.length); });
 
 const preview = $('[data-preview]');
+let showPreview = () => {};
 if (preview) {
     const img = $('img', preview);
-    const show = (i) => {
+    const empty = $('[data-preview-empty]', preview);
+    showPreview = (i) => {
         const p = projects[i];
-        img.src = asset(p.image);
+        img.hidden = !p.image;
+        empty.hidden = Boolean(p.image);
+        if (p.image) img.src = asset(p.image);
         img.alt = `${p.title} screenshot`;
         $('[data-preview-name]', preview).textContent = p.title;
         $('[data-preview-stack]', preview).textContent = p.stack;
@@ -171,12 +175,12 @@ if (preview) {
         $$('[data-preview-link]', preview).forEach((a) => { a.href = projectUrl(p.slug); });
         $$('.work-list .row').forEach((row) => row.classList.toggle('is-on', Number(row.dataset.i) === i));
     };
-    show(0);
-    projects.forEach((p) => { new Image().src = asset(p.image); });
+    showPreview(0);
+    projects.forEach((p) => { if (p.image) new Image().src = asset(p.image); });
     const list = $('.work-list');
     const pick = (e) => {
         const row = e.target.closest('.row');
-        if (row) show(Number(row.dataset.i));
+        if (row) showPreview(Number(row.dataset.i));
     };
     list.addEventListener('pointerover', pick);
     list.addEventListener('focusin', pick);
@@ -194,7 +198,7 @@ if (here >= 0) {
         el.innerHTML = `
             <a class="row" href="${projectUrl(next.slug)}">
                 <span class="label">Next project</span>
-                <span class="nm">${esc(next.title)} →</span>
+                <span class="nm"><span class="t">${esc(next.title)}</span> →</span>
             </a>`;
     });
 }
@@ -267,3 +271,52 @@ if (shots.length) {
 
 const hero = $('[data-hero]');
 if (hero) createHero(hero);
+
+/* ---------- page transitions ---------- */
+
+// The browser crossfades between pages (see @view-transition in the CSS).
+// Here we pair up what should morph: the project name in a list becomes the
+// heading on the project page, and the work preview becomes its screenshot.
+
+const indexOfUrl = (url) => {
+    if (!url) return -1;
+    const clean = new URL(url, location.href);
+    clean.hash = '';
+    return projects.findIndex((p) => projectUrl(p.slug) === clean.href);
+};
+
+function pairUp(index, transition) {
+    const named = [];
+    const name = (el, value) => {
+        if (!el) return;
+        el.style.viewTransitionName = value;
+        named.push(el);
+    };
+    const url = projectUrl(projects[index].slug);
+    const title = $$('a.row').find((a) => a.href === url && $('.t', a));
+    if (title) {
+        name($('.p-head h1'), 'none');
+        name($('.t', title), 'project-title');
+    }
+    if (preview) {
+        showPreview(index);
+        const img = $('img', preview);
+        if (!img.hidden) name(img, 'project-shot');
+    }
+    transition.finished.finally(() => named.forEach((el) => { el.style.viewTransitionName = ''; }));
+}
+
+addEventListener('pageswap', (event) => {
+    if (!event.viewTransition || !event.activation?.entry) return;
+    const index = indexOfUrl(event.activation.entry.url);
+    if (index >= 0) pairUp(index, event.viewTransition);
+});
+
+addEventListener('pagereveal', (event) => {
+    if (!event.viewTransition) return;
+    // The morph is the entrance, so skip the wipe-in on headings.
+    $$('.reveal').forEach((el) => el.classList.remove('reveal'));
+    if (here >= 0) return;
+    const index = indexOfUrl(window.navigation?.activation?.from?.url);
+    if (index >= 0) pairUp(index, event.viewTransition);
+});

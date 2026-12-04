@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Doto:wght@400;700;900&family=Geist+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="css/site.css">
-    <script type="module" src="js/site.js"></script>
+    <script type="module" blocking="render" src="js/site.js"></script>
 </head>
 
 <body>
@@ -41,6 +41,7 @@
             <aside class="preview" data-preview aria-label="Project preview">
                 <a class="shot" data-preview-link href="#" tabindex="-1" aria-hidden="true">
                     <img alt="" width="800" height="600">
+                    <span class="label empty" data-preview-empty hidden>[ Screenshot coming soon ]</span>
                     <span class="cap" data-preview-name></span>
                 </a>
                 <div class="preview-meta"><span data-preview-stack></span><span data-preview-n></span></div>

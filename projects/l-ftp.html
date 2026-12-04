@@ -4,15 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Eclipse Macro by Neo</title>
-    <meta name="description" content="Minecraft Java Edition macro client and Fabric mod.">
+    <title>L-FTP by Neo</title>
+    <meta name="description" content="L-FTP is an open-source FTP and FTPS desktop client by Neo, built with Tauri 2, React and Rust.">
     <meta name="theme-color" content="#070707">
     <link rel="icon" type="image/gif" href="../assets/gengar.gif">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Doto:wght@400;700;900&family=Geist+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="../css/site.css">
-    <script type="module" src="../js/site.js"></script>
+    <script type="module" blocking="render" src="../js/site.js"></script>
 </head>
 
 <body>
@@ -34,38 +34,41 @@
 
         <header class="p-head">
             <p class="label crumb"><a class="lnk" href="../work.html">WORK</a> / <span data-crumb-n></span></p>
-            <h1 class="reveal">Eclipse Macro</h1>
-            <p class="p-lede">Minecraft Java Edition macro client and Fabric mod.</p>
-            <div class="p-links">
-                <a class="btn btn-primary" href="https://discord.gg/eclipseclient" target="_blank" rel="noopener">Join Discord</a>
-            </div>
-            <p class="p-stack">Java / Kotlin / NanoVG</p>
+            <h1 class="reveal">L-FTP</h1>
+            <p class="p-lede">An open-source FTP and FTPS desktop client with a two-pane file view, a transfer queue, an FTP console and a local terminal. Windows 10 and 11 first.</p>
+            <p class="p-stack">Tauri / React / Rust</p>
         </header>
 
-        <img class="p-shot" src="../assets/images/eclipse/eclipse_menu.webp" alt="Eclipse Macro interface" data-shot>
+        <img class="p-shot" src="../assets/images/lftp/main.webp" alt="L-FTP main window with a local folder, a server folder and the FTP console" data-shot>
 
         <div class="p-body">
             <div class="p-col">
                 <div class="p-prose">
                     <h2>Overview</h2>
-                    <p>Eclipse Macro is a macro-focused Minecraft Java mod built as a reliable Fabric foundation, optimized for automation workflows and visual clarity while staying lightweight in gameplay.</p>
+                    <p>L-FTP connects over explicit FTPS by default and only uses plain FTP after a per-server confirmation. Passwords live in the Windows Credential Manager and are never written to files or logs.</p>
+                    <p>The two panes handle sorting, filtering, Explorer-style selection and drag and drop, and stay smooth with 10,000 entries because only the visible rows are drawn.</p>
                 </div>
             </div>
             <div class="p-col">
                 <div>
                     <h2>Key features</h2>
                     <dl class="p-features">
-                        <div><dt>Performance</dt><dd>Optimized for high FPS and low latency.</dd></div>
-                        <div><dt>Customization</dt><dd>Fully customizable HUD and themes.</dd></div>
-                        <div><dt>Security</dt><dd>Built with safety and privacy in mind.</dd></div>
+                        <div><dt>Security</dt><dd>Certificate checks with fingerprints, trust per host and port, and no silent fallback to plain FTP.</dd></div>
+                        <div><dt>Transfers</dt><dd>Two connections at a time, pause, resume with REST, retry, and size-checked .part downloads.</dd></div>
+                        <div><dt>Console</dt><dd>A per-server FTP console with ls, cd, get, put, mv, quote and more, plus a local PowerShell terminal.</dd></div>
+                        <div><dt>Themes</dt><dd>Light, dark or system mode, six built-in themes and custom themes from an accent color.</dd></div>
                     </dl>
                 </div>
                 <div>
                     <h2>Tech stack</h2>
                     <ul class="p-tech">
-                        <li>Kotlin</li>
-                        <li>Java</li>
-                        <li>NanoVG</li>
+                        <li>Tauri 2</li>
+                        <li>React</li>
+                        <li>TypeScript</li>
+                        <li>Rust</li>
+                        <li>Tokio</li>
+                        <li>rustls</li>
+                        <li>xterm.js</li>
                     </ul>
                 </div>
             </div>
@@ -73,8 +76,8 @@
 
         <div class="gallery">
             <figure>
-                <img src="../assets/images/eclipse/eclipse_menu_2.webp" alt="Eclipse Macro HUD" loading="lazy" data-shot>
-                <figcaption>Eclipse Macro HUD</figcaption>
+                <img src="../assets/images/lftp/brand.webp" alt="L-FTP icon and wordmark" loading="lazy" data-shot>
+                <figcaption>L-FTP icon and wordmark</figcaption>
             </figure>
         </div>
 
