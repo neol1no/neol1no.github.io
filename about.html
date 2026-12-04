@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About Neo</title>
+    <meta name="description" content="Neo is an aspiring developer from Germany building Minecraft clients, desktop apps and the web tools around them.">
+    <meta name="theme-color" content="#070707">
+    <link rel="icon" type="image/gif" href="assets/gengar.gif">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Doto:wght@400;700;900&family=Geist+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/site.css">
+    <script type="module" src="js/site.js"></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+        <header class="site-head">
+            <a class="logo" href="index.html" aria-label="Neo, home">NEO</a>
+            <button type="button" class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="site-nav">MENU</button>
+            <nav class="nav" id="site-nav" aria-label="Main">
+                <a href="index.html"><span>Home</span></a>
+                <a href="work.html"><span>Work</span></a>
+                <a href="about.html" aria-current="page"><span>About</span></a>
+                <a href="index.html#contact"><span>Contact</span></a>
+            </nav>
+        </header>
+    </div>
+
+    <main id="main" class="wrap">
+        <section class="page-intro">
+            <span class="label">// About</span>
+            <h1 class="page-title reveal">ABOUT</h1>
+        </section>
+
+        <section class="section">
+            <p class="about-lede">Aspiring developer from Germany. I build Minecraft clients, desktop apps and the web tools around them, mostly in Java, TypeScript and C#.</p>
+        </section>
+
+        <section class="section" id="now" aria-labelledby="now-title">
+            <h2 class="label" id="now-title">// Now</h2>
+            <div class="cards">
+                <div class="card">
+                    <span class="label">Local time</span>
+                    <span class="big clock" data-clock>--:--</span>
+                    <span class="place foot">GERMANY</span>
+                </div>
+                <div class="card" data-discord>
+                    <span class="label">Discord</span>
+                    <button type="button" class="discord-name" data-copy-discord aria-label="Copy my Discord name, neol1no">NEOL1NO</button>
+                    <span class="activity" data-discord-activity></span>
+                    <span class="presence foot"><i></i><span data-discord-state>Checking status</span></span>
+                </div>
+                <div class="card">
+                    <span class="label">Now playing</span>
+                    <span class="big song" data-m-title>The Devil</span>
+                    <span class="artist" data-m-artist>Lieless</span>
+                    <div class="player">
+                        <button type="button" class="play" data-m="toggle" aria-label="Play">
+                            <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>
+                            <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg>
+                        </button>
+                        <button type="button" class="play small" data-m="next" aria-label="Next track">
+                            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2v10l7-5zM10 2h2v10h-2z" fill="currentColor"/></svg>
+                        </button>
+                        <div class="dots" data-m-dots aria-hidden="true"></div>
+                        <span class="time" data-m-time>0:00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="stack" aria-labelledby="stack-title">
+            <h2 class="label" id="stack-title">// Stack</h2>
+            <div class="tiles" data-stack></div>
+        </section>
+
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+            <h2 id="contact-title">SAY HI.</h2>
+            <div class="contact-links">
+                <button type="button" class="lnk" data-copy-discord>Discord — neol1no</button>
+                <a class="lnk" href="https://github.com/neol1no" target="_blank" rel="noopener">GitHub — neol1no</a>
+                <a class="lnk" href="https://on.soundcloud.com/8vW3gF5XxXFUZXOKrt" target="_blank" rel="noopener">SoundCloud</a>
+            </div>
+        </section>
+    </main>
+
+    <div class="wrap">
+        <footer class="site-foot">
+            <span>© 2025–2026 NEO</span>
+            <span>MADE IN GERMANY</span>
+        </footer>
+    </div>
+</body>
+
+</html>

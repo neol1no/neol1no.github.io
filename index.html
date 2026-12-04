@@ -6,109 +6,112 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Neo. Tools, clients and small web things</title>
     <meta name="description" content="Neo is an aspiring developer in Germany building Minecraft clients, desktop apps, forums and small web tools.">
-    <meta name="theme-color" content="#14102c">
+    <meta name="theme-color" content="#070707">
     <link rel="icon" type="image/gif" href="assets/gengar.gif">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Pixelify+Sans:wght@400..700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Doto:wght@400;700;900&family=Geist+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="css/site.css">
-    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/site.js"></script>
 </head>
 
-<body data-page="home">
-    <div id="world"></div>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+        <header class="site-head">
+            <a class="logo" href="index.html" aria-label="Neo, home">NEO</a>
+            <button type="button" class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="site-nav">MENU</button>
+            <nav class="nav" id="site-nav" aria-label="Main">
+                <a href="index.html" aria-current="page"><span>Home</span></a>
+                <a href="work.html"><span>Work</span></a>
+                <a href="about.html"><span>About</span></a>
+                <a href="index.html#contact"><span>Contact</span></a>
+            </nav>
+        </header>
+    </div>
 
-    <main id="page" tabindex="-1">
-        <div class="hero">
-            <h1 aria-label="Building tools, clients and small web things.">
-                <span aria-hidden="true">Building tools,</span>
-                <span aria-hidden="true">clients and small</span>
-                <span aria-hidden="true">web things.</span>
-            </h1>
-            <p class="hero-lede">I'm Neo, an aspiring developer based in Germany. Mostly Java, TypeScript and C#, from Minecraft clients to desktop apps and forums.</p>
-            <div class="hero-meta">
-                <span class="status">
-                    <img src="https://github.com/neol1no.png?size=80" alt="" width="40" height="40">
-                    <i></i> Open for collaboration
-                </span>
-            </div>
-        </div>
-
-        <section class="section work" id="work" aria-labelledby="work-title">
-            <div class="work-head">
-                <h2 class="section-title" id="work-title">Selected work</h2>
-                <div class="chips" role="group" aria-label="Filter by language" data-work-filters></div>
-            </div>
-            <div class="work-grid">
-                <ul class="rows" data-work-list></ul>
-                <aside class="stage" data-stage aria-hidden="true">
-                    <div class="stage-frame">
-                        <img class="stage-shot" alt="">
-                        <img class="stage-shot" alt="">
+    <main id="main">
+        <section class="hero" data-hero aria-labelledby="hero-title">
+            <canvas aria-hidden="true"></canvas>
+            <h1 class="sr" id="hero-title">Neo, aspiring developer in Germany</h1>
+            <div class="hero-foot">
+                <div class="wrap">
+                    <div class="hero-tag late">
+                        <span class="label">[ Aspiring developer — Germany ]</span>
+                        <div class="hero-status"><span class="pulse-dot blink"></span>OPEN FOR COLLABORATION</div>
                     </div>
-                    <p class="stage-blurb" data-stage-blurb></p>
-                </aside>
+                    <span class="label late">Drag left / right to scramble the dots</span>
+                </div>
             </div>
         </section>
 
+        <div class="ticker-band" aria-hidden="true"><div class="ticker" data-ticker></div></div>
+
+        <div class="wrap">
+
         <section class="section" id="now" aria-labelledby="now-title">
-            <h2 class="section-title" id="now-title">Now</h2>
-            <div class="now-grid">
-                <div class="now-item">
-                    <p class="now-label">Local</p>
-                    <h3>Germany</h3>
-                    <p class="now-sub"><span data-clock>00:00</span> local time</p>
+            <h2 class="label" id="now-title">// Now</h2>
+            <div class="cards">
+                <div class="card">
+                    <span class="label">Local time</span>
+                    <span class="big clock" data-clock>--:--</span>
+                    <span class="place foot">GERMANY</span>
                 </div>
-                <div class="now-item">
-                    <p class="now-label">Discord</p>
-                    <button type="button" class="presence" data-discord data-copy-discord data-esp="neol1no" aria-label="Copy my Discord name, neol1no">
-                        <img data-discord-avatar src="https://github.com/neol1no.png?size=104" alt="" width="52" height="52">
-                        <span>
-                            <h3>neol1no</h3>
-                            <span class="now-sub presence-state" data-discord-state>Checking status</span><br>
-                            <span class="now-sub" data-discord-activity></span>
-                        </span>
-                    </button>
+                <div class="card" data-discord>
+                    <span class="label">Discord</span>
+                    <button type="button" class="discord-name" data-copy-discord aria-label="Copy my Discord name, neol1no">NEOL1NO</button>
+                    <span class="activity" data-discord-activity></span>
+                    <span class="presence foot"><i></i><span data-discord-state>Checking status</span></span>
                 </div>
-                <div class="now-item">
-                    <p class="now-label">Listening on SoundCloud</p>
-                    <div class="listening">
-                        <button type="button" class="deck-play" data-m="toggle">
-                            <svg class="i-play" viewBox="0 0 8 8" aria-hidden="true"><path d="M2 1h1v1h1v1h1v1h1v1H5v1H4v1H3v1H2z"/></svg>
-                            <svg class="i-pause" viewBox="0 0 8 8" aria-hidden="true"><path d="M2 1h1v6H2zM5 1h1v6H5z"/></svg>
+                <div class="card">
+                    <span class="label">Now playing</span>
+                    <span class="big song" data-m-title>The Devil</span>
+                    <span class="artist" data-m-artist>Lieless</span>
+                    <div class="player">
+                        <button type="button" class="play" data-m="toggle" aria-label="Play">
+                            <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>
+                            <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg>
                         </button>
-                        <div>
-                            <h3 data-m-title></h3>
-                            <p class="now-sub" data-m-artist></p>
-                        </div>
+                        <button type="button" class="play small" data-m="next" aria-label="Next track">
+                            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2v10l7-5zM10 2h2v10h-2z" fill="currentColor"/></svg>
+                        </button>
+                        <div class="dots" data-m-dots aria-hidden="true"></div>
+                        <span class="time" data-m-time>0:00</span>
                     </div>
                 </div>
             </div>
+        </section>
+
+        <section class="section" id="work" aria-labelledby="work-title">
+            <div class="section-head">
+                <h2 class="label" id="work-title">// Work</h2>
+                <a class="lnk" href="work.html">ALL WORK →</a>
+            </div>
+            <div data-work-list></div>
         </section>
 
         <section class="section" id="stack" aria-labelledby="stack-title">
-            <h2 class="section-title" id="stack-title">Stack</h2>
-            <div class="inventory-wrap">
-                <div class="tooltip" data-tooltip hidden></div>
-                <div class="inventory" data-inventory></div>
-            </div>
+            <h2 class="label" id="stack-title">// Stack</h2>
+            <div class="tiles" data-stack></div>
         </section>
 
-        <section class="section contact" id="contact" aria-labelledby="contact-title">
-            <h2 id="contact-title">Say hi.</h2>
-            <p>Got an idea, a bug or a project to build together? Discord is the fastest way to reach me.</p>
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+            <h2 id="contact-title">SAY HI.</h2>
             <div class="contact-links">
-                <button type="button" class="btn btn-primary" data-copy-discord data-esp="Discord">Copy Discord name</button>
-                <a class="btn" href="https://github.com/neol1no" target="_blank" rel="noopener" data-esp="GitHub">GitHub</a>
-                <a class="btn" href="https://on.soundcloud.com/8vW3gF5XxXFUZXOKrt" target="_blank" rel="noopener" data-esp="SoundCloud">SoundCloud</a>
+                <button type="button" class="lnk" data-copy-discord>Discord — neol1no</button>
+                <a class="lnk" href="https://github.com/neol1no" target="_blank" rel="noopener">GitHub — neol1no</a>
+                <a class="lnk" href="https://on.soundcloud.com/8vW3gF5XxXFUZXOKrt" target="_blank" rel="noopener">SoundCloud</a>
             </div>
         </section>
+        </div>
     </main>
 
-    <footer class="bedrock">
-        <span>© 2025-2026 Neo</span>
-        <span>Made in Germany</span>
-    </footer>
+    <div class="wrap">
+        <footer class="site-foot">
+            <span>© 2025–2026 NEO</span>
+            <span>MADE IN GERMANY</span>
+        </footer>
+    </div>
 </body>
 
 </html>

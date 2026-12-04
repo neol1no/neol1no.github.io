@@ -6,32 +6,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Lunar Desktop by Neo</title>
     <meta name="description" content="Desktop version of Lunar Script with stream proof overlay, complete auth system, and a web dashboard.">
-    <meta name="theme-color" content="#14102c">
+    <meta name="theme-color" content="#070707">
     <link rel="icon" type="image/gif" href="../assets/gengar.gif">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Pixelify+Sans:wght@400..700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Doto:wght@400;700;900&family=Geist+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="../css/site.css">
-    <script type="module" src="../js/main.js"></script>
+    <script type="module" src="../js/site.js"></script>
 </head>
 
-<body data-page="project">
-    <div id="world"></div>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+        <header class="site-head">
+            <a class="logo" href="../index.html" aria-label="Neo, home">NEO</a>
+            <button type="button" class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="site-nav">MENU</button>
+            <nav class="nav" id="site-nav" aria-label="Main">
+                <a href="../index.html"><span>Home</span></a>
+                <a href="../work.html" aria-current="page"><span>Work</span></a>
+                <a href="../about.html"><span>About</span></a>
+                <a href="../index.html#contact"><span>Contact</span></a>
+            </nav>
+        </header>
+    </div>
 
-    <main id="page" class="project" tabindex="-1">
-        <a class="back" href="../index.html#work">All work</a>
+    <main id="main" class="wrap project">
 
         <header class="p-head">
-            <p class="p-stack">Electron / React / Next.js / TypeScript</p>
-            <h1>Lunar Desktop</h1>
+            <p class="label crumb"><a class="lnk" href="../work.html">WORK</a> / <span data-crumb-n></span></p>
+            <h1 class="reveal">Lunar Desktop</h1>
             <p class="p-lede">Desktop version of Lunar Script with stream proof overlay, complete auth system, and a web dashboard.</p>
             <div class="p-links">
-                <a class="btn btn-primary" href="https://lunarsoftware.dev/" target="_blank" rel="noopener" data-esp="lunarsoftware.dev">lunarsoftware.dev</a>
-                <a class="btn" href="https://discord.gg/TmxEA7RTuQ" target="_blank" rel="noopener" data-esp="Join the community (1k+ users)">Join the community (1k+ users)</a>
+                <a class="btn btn-primary" href="https://lunarsoftware.dev/" target="_blank" rel="noopener">lunarsoftware.dev</a>
+                <a class="btn" href="https://discord.gg/TmxEA7RTuQ" target="_blank" rel="noopener">Join the community (1k+ users)</a>
             </div>
+            <p class="p-stack">Electron / React / Next.js / TypeScript</p>
         </header>
 
-        <img class="p-shot" src="../assets/images/lunar_geo/lunar_desktop_app_gui.webp" alt="Lunar Desktop dashboard" data-shot data-esp="Screenshot">
+        <img class="p-shot" src="../assets/images/lunar_geo/lunar_desktop_app_gui.webp" alt="Lunar Desktop dashboard" data-shot>
 
         <div class="p-body">
             <div class="p-col">
@@ -68,10 +80,12 @@
         <div data-next></div>
     </main>
 
-    <footer class="bedrock">
-        <span>© 2025-2026 Neo</span>
-        <span>Made in Germany</span>
-    </footer>
+    <div class="wrap">
+        <footer class="site-foot">
+            <span>© 2025–2026 NEO</span>
+            <span>MADE IN GERMANY</span>
+        </footer>
+    </div>
 </body>
 
 </html>
