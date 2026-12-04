@@ -38,7 +38,10 @@ export function createMusic({ asset, settings, save, say, onChange }) {
         if (!seeking) document.querySelectorAll('[data-m-seek]').forEach((input) => setRange(input, progress * 1000));
         document.querySelectorAll('[data-m-time]').forEach((el) => { el.textContent = format(audio.currentTime); });
         document.querySelectorAll('[data-m-total]').forEach((el) => { el.textContent = format(audio.duration); });
-        document.documentElement.style.setProperty('--progress', progress);
+        document.querySelectorAll('[data-m-dots]').forEach((row) => {
+            const lit = Math.round(progress * row.children.length);
+            [...row.children].forEach((dot, i) => dot.classList.toggle('on', i < lit));
+        });
     }
 
     function sync() {
