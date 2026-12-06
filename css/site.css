@@ -41,6 +41,7 @@ body::after {
 }
 body::before { background-image: radial-gradient(circle, #202020 1.7px, transparent 2.1px); }
 body::after {
+    position: fixed; /* viewport-sized, so moving the mask never repaints the whole page */
     background-image: radial-gradient(circle, var(--fg) 1.7px, transparent 2.1px);
     -webkit-mask-image: radial-gradient(circle 260px at var(--mx) var(--my), #000, transparent);
     mask-image: radial-gradient(circle 260px at var(--mx) var(--my), #000, transparent);
@@ -49,6 +50,7 @@ body::after {
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 img { max-width: 100%; display: block; }
+img[hidden] { display: none; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 ::selection { background: var(--accent); color: var(--bg); }
 

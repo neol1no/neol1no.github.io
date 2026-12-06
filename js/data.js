@@ -7,6 +7,13 @@
 
 export const projects = [
     {
+        slug: 'linya',
+        title: 'Linya',
+        stack: 'Tauri / TypeScript / Rust',
+        image: 'assets/images/linya/poster.webp',
+        blurb: 'Synced lyrics on your Windows desktop for whatever is playing, with 11 styles and word-by-word highlighting.',
+    },
+    {
         slug: 'lumen-client',
         title: 'Lumen Client',
         stack: 'Java / Fabric / Tauri',
@@ -59,7 +66,7 @@ export const projects = [
         slug: 'yokay-cs2',
         title: 'Yokay',
         stack: 'C++ / DirectX 11 / ImGui',
-        image: null,
+        image: 'assets/images/yokay/esp_ingame.webp',
         blurb: 'Direct3D 11 overlay and loader for local CS2 practice sessions, with player visuals, a radar, grenade trajectories and an ImGui menu.',
     },
     {
@@ -68,13 +75,6 @@ export const projects = [
         stack: 'C# / Unity',
         image: 'assets/images/straftat/straftat_cc_menu.webp',
         blurb: 'Open source project exploring cheating in Unity and Mono games. 4.1k+ downloads.',
-    },
-    {
-        slug: 'snake',
-        title: 'Snake Gambling',
-        stack: 'Python / Pygame',
-        image: 'assets/images/python_game/wheel_gambling.webp',
-        blurb: 'Classic Snake with a shop, upgrades and a gambling twist.',
     },
 ];
 

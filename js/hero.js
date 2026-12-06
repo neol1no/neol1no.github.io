@@ -173,8 +173,8 @@ export function createHero(section) {
         drawGlow();
     }
 
-    // The purple glow: shrink the frame into a quarter-size canvas, blur and
-    // tint it there (cheap at that size), then lay it back underneath the dots.
+    // The purple glow: shrink the frame into a quarter-size canvas (the
+    // downscale is the blur, ctx.filter is slow and missing in Safari) and tint it, then lay it back underneath the dots.
     const glow = document.createElement('canvas');
     const gctx = glow.getContext('2d');
     function drawGlow() {
@@ -183,9 +183,7 @@ export function createHero(section) {
         if (glow.width !== gw || glow.height !== gh) { glow.width = gw; glow.height = gh; }
         gctx.globalCompositeOperation = 'source-over';
         gctx.clearRect(0, 0, gw, gh);
-        gctx.filter = 'blur(3px)';
         gctx.drawImage(cv, 0, 0, gw, gh);
-        gctx.filter = 'none';
         gctx.globalCompositeOperation = 'source-in';
         gctx.fillStyle = 'rgb(160, 120, 255)';
         gctx.fillRect(0, 0, gw, gh);

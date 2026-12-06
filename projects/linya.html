@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Linya by Neo</title>
+    <meta name="description" content="Linya shows synced lyrics on your Windows desktop for whatever is playing. Built with Tauri, TypeScript and Rust by Neo.">
+    <meta name="theme-color" content="#070707">
+    <link rel="icon" type="image/gif" href="../assets/gengar.gif">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Doto:wght@400;700;900&family=Geist+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="../css/site.css">
+    <script type="module" src="../js/site.js"></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+        <header class="site-head">
+            <a class="logo" href="../index.html" aria-label="Neo, home">NEO</a>
+            <button type="button" class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="site-nav">MENU</button>
+            <nav class="nav" id="site-nav" aria-label="Main">
+                <a href="../index.html"><span>Home</span></a>
+                <a href="../work.html" aria-current="page"><span>Work</span></a>
+                <a href="../about.html"><span>About</span></a>
+                <a href="../index.html#contact"><span>Contact</span></a>
+            </nav>
+        </header>
+    </div>
+
+    <main id="main" class="wrap project">
+
+        <header class="p-head">
+            <p class="label crumb"><a class="lnk" href="../work.html">WORK</a> / <span data-crumb-n></span></p>
+            <h1 class="reveal">Linya</h1>
+            <p class="p-lede">Synced lyrics on your Windows desktop for whatever is playing. Spotify, a browser tab, foobar2000: if it shows up in the Windows media controls, Linya can follow it.</p>
+            <div class="p-links">
+                <a class="btn btn-primary" href="https://github.com/neol1no/linya" target="_blank" rel="noopener">View source</a>
+            </div>
+            <p class="p-stack">Tauri / TypeScript / Rust</p>
+        </header>
+
+        <img class="p-shot" src="../assets/images/linya/poster.webp" alt="Linya showing lyrics in the poster style" data-shot>
+
+        <div class="p-body">
+            <div class="p-col">
+                <div class="p-prose">
+                    <h2>Overview</h2>
+                    <p>Linya lives in the tray and draws lyrics as a click-through overlay, or full screen on a second monitor. It highlights word by word when the source has timing and estimates it from line timing when it doesn't.</p>
+                    <p>Lyrics are fetched from LRCLIB, NetEase, Kugou and QQ Music at the same time, matched by title and length, and cached. Your own .lrc, .elrc or .ttml files always win.</p>
+                </div>
+            </div>
+            <div class="p-col">
+                <div>
+                    <h2>Key features</h2>
+                    <dl class="p-features">
+                        <div><dt>Styles</dt><dd>11 lyric styles, from poster and timeline to constellation, garden and album.</dd></div>
+                        <div><dt>Notch</dt><dd>A player at the top of the screen with media controls, notifications, calendar and system stats.</dd></div>
+                        <div><dt>Look</dt><dd>Colors picked from the album art and an edge light that reacts to the audio.</dd></div>
+                        <div><dt>Control</dt><dd>Floating mini player and a per-song timing offset.</dd></div>
+                    </dl>
+                </div>
+                <div>
+                    <h2>Tech stack</h2>
+                    <ul class="p-tech">
+                        <li>Tauri 2</li>
+                        <li>TypeScript</li>
+                        <li>Rust</li>
+                        <li>Vite</li>
+                        <li>WebView2</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery">
+            <figure>
+                <img src="../assets/images/linya/timeline.webp" alt="Timeline style" loading="lazy" data-shot>
+                <figcaption>Timeline style</figcaption>
+            </figure>
+            <figure>
+                <img src="../assets/images/linya/garden.webp" alt="Garden style" loading="lazy" data-shot>
+                <figcaption>Garden style</figcaption>
+            </figure>
+            <figure>
+                <img src="../assets/images/linya/album.webp" alt="Album style" loading="lazy" data-shot>
+                <figcaption>Album style</figcaption>
+            </figure>
+            <figure>
+                <img src="../assets/images/linya/settings.webp" alt="Settings" loading="lazy" data-shot>
+                <figcaption>Settings</figcaption>
+            </figure>
+        </div>
+
+        <div data-next></div>
+    </main>
+
+    <div class="wrap">
+        <footer class="site-foot">
+            <span>© 2025–2026 NEO</span>
+            <span>MADE IN GERMANY</span>
+        </footer>
+    </div>
+</body>
+
+</html>

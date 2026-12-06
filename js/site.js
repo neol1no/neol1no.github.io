@@ -27,23 +27,18 @@ const currentIndex = () => indexOfUrl(location.href);
 
 /* ---------- cursor dot field ---------- */
 
-let pointer = null;
-function placeGlow() {
-    if (!pointer) return;
-    document.body.style.setProperty('--mx', `${pointer.x + scrollX}px`);
-    document.body.style.setProperty('--my', `${pointer.y + scrollY}px`);
+let glowFrame = 0;
+function placeGlow(x, y) {
+    cancelAnimationFrame(glowFrame);
+    glowFrame = requestAnimationFrame(() => {
+        document.body.style.setProperty('--mx', `${x}px`);
+        document.body.style.setProperty('--my', `${y}px`);
+    });
 }
 addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    pointer = { x: e.clientX, y: e.clientY };
-    placeGlow();
+    if (e.pointerType === 'mouse') placeGlow(e.clientX, e.clientY);
 }, { passive: true });
-addEventListener('scroll', placeGlow, { passive: true });
-document.documentElement.addEventListener('pointerleave', () => {
-    pointer = null;
-    document.body.style.setProperty('--mx', '-999px');
-    document.body.style.setProperty('--my', '-999px');
-});
+document.documentElement.addEventListener('pointerleave', () => placeGlow(-999, -999));
 
 /* ---------- toast ---------- */
 
@@ -211,7 +206,7 @@ async function loadPresence() {
 }
 loadPresence();
 setInterval(loadPresence, 30000);
-setInterval(renderPresence, 1000);
+setInterval(() => { if (!document.hidden) renderPresence(); }, 1000);
 
 /* ---------- music ---------- */
 
@@ -418,8 +413,10 @@ function rowFor(index) {
 
 let navId = 0;
 let renderedPath = location.pathname;
+let prevPath = null; // set once the visitor has navigated inside the site
 async function go(href, { push = true, scroll = null } = {}) {
     const id = ++navId;
+    if (push) prevPath = location.pathname;
     const url = new URL(href, location.href);
     let html;
     try {
@@ -496,7 +493,9 @@ document.addEventListener('click', (e) => {
     const url = routable(link, e);
     if (!url) return;
     e.preventDefault();
-    go(url.href);
+    // Crumb link: step back in history when we came from that page, so scroll position returns.
+    if (link.closest('.crumb') && prevPath === url.pathname) history.back();
+    else go(url.href);
 });
 
 // Start loading a page as soon as someone shows interest in its link.
