@@ -467,9 +467,10 @@ async function go(href, { push = true, scroll = null } = {}) {
         }
         // The morph is the heading's entrance, so skip its wipe-in.
         if (to >= 0) $('.p-head h1')?.classList.remove('reveal');
-        if (scroll !== null) scrollTo(0, scroll);
-        else if (url.hash) $(url.hash)?.scrollIntoView();
-        else scrollTo(0, 0);
+        // html has scroll-behavior: smooth; the swap must jump or the new snapshot is taken mid-scroll.
+        if (scroll !== null) scrollTo({ top: scroll, behavior: 'instant' });
+        else if (url.hash) $(url.hash)?.scrollIntoView({ behavior: 'instant' });
+        else scrollTo({ top: 0, behavior: 'instant' });
         $('#main')?.focus({ preventScroll: true });
     };
 
