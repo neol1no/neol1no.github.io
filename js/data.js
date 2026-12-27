@@ -18,7 +18,7 @@ export const projects = [
         title: 'Lumen Client',
         stack: 'Java / Fabric / Tauri',
         image: 'assets/images/lumen/menu.webp',
-        blurb: 'Minecraft 26.1 client with a custom menu, a HUD editor, cloud configs, and its own launcher and dashboard.',
+        blurb: 'Minecraft 26.1 and 26.4 client with a ton of SkyBlock modules, a custom menu, a HUD editor, cloud configs, and its own launcher and dashboard.',
     },
     {
         slug: 'lunar-desktop',
